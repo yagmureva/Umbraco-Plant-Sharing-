@@ -1,0 +1,19 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Plant>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = "Master.cshtml";
+}
+
+<h1>@Model.Value("plantName")</h1>
+<img src="@Model.Value<IPublishedContent>("photo")?.Url()" alt="@Model.Value("plantName")" />
+
+<p><strong>Type:</strong> @Model.Value("type")</p>
+<p><strong>Status:</strong> @Model.Value("status")</p>
+<p><strong>Description:</strong> @Model.Value("shortDescription")</p>
+<p><strong>Care Notes:</strong> @Model.Value("careNotes")</p>
+
+@if (!string.IsNullOrEmpty(Model.Value<string>("ownerEmail")))
+{
+    <a href="mailto:@Model.Value("ownerEmail")?subject=Plant Sharing: @Model.Value("plantName")" class="btn">Contact Owner</a>
+}

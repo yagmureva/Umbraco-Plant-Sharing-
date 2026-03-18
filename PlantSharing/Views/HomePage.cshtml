@@ -1,0 +1,32 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.HomePage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+
+
+@{
+    Layout = "Master.cshtml";
+    var featuredPlants = Model.Value<IEnumerable<IPublishedContent>>("featuredPlants");
+}
+
+<h1>@Model.Value("title")</h1>
+<p>@Model.Value("description")</p>
+
+<h2>Featured Plants</h2>
+<div class="plant-grid">
+    @if (featuredPlants != null && featuredPlants.Any())
+    {
+        foreach (var plant in featuredPlants)
+        {
+            <div class="plant-card">
+                
+                <h3>@plant.Value("plantName")</h3>
+                <p>@plant.Value("shortDescription")</p>
+                <a href="@plant.Url()" class="btn">View Details</a>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No featured plants yet.</p>
+    }
+</div>

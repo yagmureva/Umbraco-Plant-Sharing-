@@ -1,0 +1,28 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.PlantList>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+
+@{
+    Layout = "Master.cshtml";
+    var allPlants = Model.Children;
+}
+
+<h1>All Plants</h1>
+<div class="plant-grid">
+    @if (allPlants != null && allPlants.Any())
+    {
+        foreach (var plant in allPlants)
+        {
+            <div class="plant-card">
+                <img src="@plant.Value<IPublishedContent>("photo")?.Url()" alt="@plant.Value("plantName")" />
+                <h3>@plant.Value("plantName")</h3>
+                <p>@plant.Value("shortDescription")</p>
+                <a href="@plant.Url()" class="btn">View Details</a>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No plants found.</p>
+    }
+</div>
